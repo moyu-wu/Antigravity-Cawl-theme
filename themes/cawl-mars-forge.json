@@ -1,0 +1,62 @@
+{
+  "id": "cawl-mars-forge",
+  "label": "Cawl: Mars Forge",
+  "mode": "dark",
+  "seeds": {
+    "background": "#140e0d",
+    "foreground": "#f5ece4",
+    "primary": "#b8372c",
+    "primaryForeground": "#fbf3ea",
+    "codeForeground": "#8affbd",
+    "sidebar": "#1c110f",
+    "card": "#241613",
+    "homeGlow": "#d94e3f3d",
+    "border": "#e3aa564a",
+    "cardBorder": "#e3aa565e",
+    "link": "#f0be67",
+    "success": "#63f09e",
+    "warning": "#ebb04d",
+    "error": "#f06256",
+    "sidebarStrong": "#130b0a",
+    "cardStrong": "#2b1b17",
+    "borderStrong": "#e3aa5666",
+    "cardBorderStrong": "#f0be6775"
+  },
+  "syntax": {
+    "comment": "#947f70",
+    "punctuation": "#bfa998",
+    "property": "#e8b35a",
+    "deleted": "#f06256",
+    "inserted": "#63f09e",
+    "tag": "#df6858",
+    "constant": "#ebb04d",
+    "number": "#f0a96b",
+    "string": "#84f2b0",
+    "attrName": "#e8b35a",
+    "builtin": "#67d9c4",
+    "operator": "#e07a66",
+    "variable": "#f5ece4",
+    "attrValue": "#9af5be",
+    "keyword": "#e86454",
+    "function": "#f5c76e",
+    "className": "#edd09b",
+    "regex": "#7cc7b8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/mars-home-animated.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/mars-cathedral-animated.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chatColumn": {
+      "src": "assets/mars-depth-overlay.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
