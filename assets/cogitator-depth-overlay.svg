@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900" preserveAspectRatio="none">
   <defs>
-    <!-- Deep warm sepia-amber CRT screen base (85% blocks green bleed-through so phosphor reads pure vintage yellow!) -->
+    <!-- Deep warm sepia-amber CRT screen base -->
     <linearGradient id="readScrimX" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%"    stop-color="#120e06" stop-opacity="0"/>
       <stop offset="1.6%"  stop-color="#130f07" stop-opacity="0.83"/>
@@ -25,13 +25,13 @@
       <stop offset="100%" stop-color="#f2cc5c" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Relaxed 6px-pitch vintage yellow CRT phosphor scanline raster (gentle, eye-friendly behind text) -->
+    <!-- Relaxed 6px-pitch vintage yellow CRT phosphor scanline raster -->
     <pattern id="crtRaster" width="4" height="6" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="#f5d061" fill-opacity="0.055"/>
       <rect x="0" y="1" width="4" height="1.5" fill="#000000" fill-opacity="0.18"/>
     </pattern>
 
-    <!-- Wide, subtle Imperial tactical briefing blueprint grid (72px spacing, non-distracting) -->
+    <!-- Wide subtle Imperial tactical briefing blueprint grid -->
     <pattern id="tacGrid" width="72" height="72" patternUnits="userSpaceOnUse">
       <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#f0c858" stroke-width="0.6" stroke-opacity="0.04"/>
       <path d="M 0 0 L 4 0 M 0 0 L 0 4" fill="none" stroke="#ffe48c" stroke-width="0.9" stroke-opacity="0.11"/>
@@ -39,19 +39,22 @@
 
     <linearGradient id="readMaskY" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%"    stop-color="#fff"/>
-      <stop offset="99.0%" stop-color="#fff"/>
+      <stop offset="99.2%" stop-color="#fff"/>
       <stop offset="100%"  stop-color="#000"/>
     </linearGradient>
     <mask id="boardMask">
-      <rect x="26" y="1" width="948" height="803" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-1080" x="26" y="1" width="948" height="803" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-2k" x="26" y="1" width="948" height="827" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-4k125" x="26" y="1" width="948" height="841" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-4k100" x="26" y="1" width="948" height="853" rx="8" fill="url(#readMaskY)"/>
     </mask>
 
-    <!-- Subtle vintage yellow-gold CRT rolling vertical refresh wave (never washes out chat text) -->
+    <!-- Luminous vintage yellow-gold CRT rolling vertical refresh wave -->
     <linearGradient id="crtRollBand" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%"   stop-color="#e8be48" stop-opacity="0"/>
-      <stop offset="45%"  stop-color="#d9ad36" stop-opacity="0.04"/>
-      <stop offset="84%"  stop-color="#f5d46e" stop-opacity="0.08"/>
-      <stop offset="96%"  stop-color="#fff3c4" stop-opacity="0.14"/>
+      <stop offset="45%"  stop-color="#d9ad36" stop-opacity="0.08"/>
+      <stop offset="84%"  stop-color="#f5d46e" stop-opacity="0.18"/>
+      <stop offset="96%"  stop-color="#fff3c4" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#e8be48" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
@@ -61,7 +64,6 @@
       <stop offset="100%" stop-color="#f5d46e" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Real CRT phosphor bloom for HUD borders, brackets and telemetry text -->
     <filter id="phosphorBloom" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur stdDeviation="2.2" result="blur"/>
       <feMerge>
@@ -69,7 +71,6 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <!-- Soft inner tube perimeter glow -->
     <filter id="crtTubeGlow" x="-10%" y="-10%" width="120%" height="120%">
       <feGaussianBlur stdDeviation="9"/>
     </filter>
@@ -82,6 +83,22 @@
     </filter>
   </defs>
   <style>
+    /* Responsive 4-tier height adaptation for 1080p, 2K/4K@150%, 4K@125% and 4K@100% */
+    .t-1080  { display: inline; }
+    .t-2k, .t-4k125, .t-4k100 { display: none; visibility: hidden; opacity: 0; }
+    @media (min-height: 1120px) {
+      .t-1080 { display: none; visibility: hidden; opacity: 0; }
+      .t-2k   { display: inline; visibility: visible; opacity: 1; }
+    }
+    @media (min-height: 1420px) {
+      .t-2k    { display: none; visibility: hidden; opacity: 0; }
+      .t-4k125 { display: inline; visibility: visible; opacity: 1; }
+    }
+    @media (min-height: 1750px) {
+      .t-4k125 { display: none; visibility: hidden; opacity: 0; }
+      .t-4k100 { display: inline; visibility: visible; opacity: 1; }
+    }
+
     @keyframes driftUpFar {
       0%   { transform: translateY(0px); opacity: 0; }
       18%  { opacity: 0.58; }
@@ -95,14 +112,12 @@
       80%  { opacity: 0.48; }
       100% { transform: translate(-6px, -410px); opacity: 0; }
     }
-    /* Clearly visible vintage emerald CRT refresh wave gliding top-to-bottom every 8.5s */
     @keyframes scanSweep {
-      0%   { transform: translateY(-90px); opacity: 0; }
+      0%   { transform: translateY(-50px); opacity: 0; }
       8%   { opacity: 0.90; }
       92%  { opacity: 0.90; }
-      100% { transform: translateY(845px); opacity: 0; }
+      100% { transform: translateY(870px); opacity: 0; }
     }
-    /* Subtle phosphor voltage hum on glowing CRT bezel and telemetry */
     @keyframes crtFlicker {
       0%, 88%, 100% { opacity: 1; }
       90%           { opacity: 0.80; }
@@ -136,29 +151,27 @@
     }
   </style>
 
-  <!-- 1. Luminous Vintage Cold-Emerald Imperial CRT Cogitator Screen (flush top y=1..804) -->
+  <!-- 1. Responsive Luminous Golden-Yellow Imperial CRT Screen -->
   <g mask="url(#boardMask)">
-    <!-- Dark CRT glass substrate -->
-    <rect x="26" y="1" width="948" height="803" fill="url(#readScrimX)"/>
-    <!-- Luminous cold emerald phosphor illumination + curved corner vignette -->
-    <rect x="26" y="1" width="948" height="803" fill="url(#crtPhosphor)"/>
-    <!-- Faint military tactical briefing grid -->
-    <rect x="26" y="1" width="948" height="803" fill="url(#tacGrid)"/>
-    <!-- Relaxed 6px CRT horizontal raster scanlines -->
-    <rect x="26" y="1" width="948" height="803" fill="url(#crtRaster)"/>
-    <!-- Glowing inner vintage golden-yellow phosphor tube perimeter aura -->
-    <rect x="29" y="3" width="942" height="798" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)" class="tube-glow"/>
-    <!-- Dusty top monitor glass specular reflection -->
+    <rect x="26" y="1" width="948" height="860" fill="url(#readScrimX)"/>
+    <rect x="26" y="1" width="948" height="860" fill="url(#crtPhosphor)"/>
+    <rect x="26" y="1" width="948" height="860" fill="url(#tacGrid)"/>
+    <rect x="26" y="1" width="948" height="860" fill="url(#crtRaster)"/>
+    <g class="tube-glow">
+      <rect class="t-1080" x="29" y="3" width="942" height="798" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-2k" x="29" y="3" width="942" height="822" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-4k125" x="29" y="3" width="942" height="836" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-4k100" x="29" y="3" width="942" height="848" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+    </g>
     <rect x="34" y="2" width="932" height="20" fill="url(#glassGlint)"/>
 
-    <!-- Gentle rolling yellow CRT phosphor refresh wave -->
+    <!-- Clearly visible rolling yellow CRT phosphor refresh wave (46px compact trail) -->
     <g class="scan-sweep">
-      <rect x="28" y="-88" width="944" height="88" fill="url(#crtRollBand)"/>
-      <rect x="28" y="0" width="944" height="1.6" fill="url(#scanGrad)" opacity="0.34"/>
+      <rect x="28" y="-46" width="944" height="46" fill="url(#crtRollBand)"/>
+      <rect x="28" y="0" width="944" height="2.0" fill="url(#scanGrad)" opacity="0.62"/>
     </g>
 
-    <!-- Subtle rising emerald incense motes behind the glass -->
-    <svg x="26" y="1" width="948" height="803" viewBox="0 0 1000 803" preserveAspectRatio="xMidYMid slice">
+    <svg x="26" y="1" width="948" height="855" viewBox="0 0 1000 855" preserveAspectRatio="xMidYMid slice">
       <g>
         <circle cx="120" cy="780" r="1.2" fill="#7df7b0" class="drift-far" style="animation-delay:0s;animation-duration:20s;"/>
       <circle cx="250" cy="720" r="1.1" fill="#7df7b0" class="drift-far" style="animation-delay:4s;animation-duration:23s;"/>
@@ -177,28 +190,49 @@
     </svg>
   </g>
 
-  <!-- 2. Phosphor-Bloomed Pure Golden-Yellow CRT Monitor Bezel and Imperial Dossier Telemetry Frame -->
+  <!-- 2. Phosphor-Bloomed Pure Golden-Yellow CRT Monitor Bezel and Telemetry Frame -->
   <g class="crt-hud" filter="url(#phosphorBloom)">
-    <!-- Glowing vintage yellow-gold CRT glass frame -->
-    <rect x="27" y="1" width="946" height="802" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
-    <!-- Inner double-bezel warm amber hairline -->
-    <rect x="31" y="5" width="938" height="794" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+    
+    <g class="t-1080">
+      <rect x="27" y="1" width="946" height="802" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="794" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="789" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+        <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
+      </svg>
+    </g>
 
-    <!-- Top-edge glowing Imperial Cogitator telemetry bar -->
+    <g class="t-2k">
+      <rect x="27" y="1" width="946" height="826" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="818" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="813" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+        <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
+      </svg>
+    </g>
+
+    <g class="t-4k125">
+      <rect x="27" y="1" width="946" height="840" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="832" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="827" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+        <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
+      </svg>
+    </g>
+
+    <g class="t-4k100">
+      <rect x="27" y="1" width="946" height="852" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="844" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="839" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+        <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
+      </svg>
+    </g>
     <svg x="48" y="1" width="904" height="14" viewBox="0 0 904 14" preserveAspectRatio="xMidYMin meet">
       <circle cx="8" cy="7" r="2.2" fill="#fff2ad" class="pip-blink"/>
       <text x="16" y="9.8" font-family="ui-monospace, Consolas, monospace" font-size="7.4" letter-spacing="1.8" fill="#ffe68c" fill-opacity="0.80">COGITATOR // OMNISSIAH-PATTERN MK.IX // DIRECTIVE FEED</text>
       <line x1="365" y1="7" x2="650" y2="7" stroke="#ffd25a" stroke-width="0.7" stroke-opacity="0.34" stroke-dasharray="3 5"/>
       <text x="896" y="9.8" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.4" letter-spacing="1.6" fill="#ffbe42" fill-opacity="0.78">NOOSPHERE SYNC // 41.999M</text>
     </svg>
-
-    <!-- Bottom-right glowing telemetry tag (diagonally balanced with top-left) -->
-    <svg x="540" y="789" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
-      <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
-    </svg>
   </g>
 
-  <!-- 3. 4 Glowing Brass & Emerald Corner Brackets (flush top y=1, bottom y=803) -->
+  <!-- 3. 4 Glowing Brass Corner Brackets (responsive bottom height) -->
   <g filter="url(#phosphorBloom)">
     <svg x="22" y="-3" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMin meet">
       
@@ -207,7 +241,6 @@
       <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
       <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
       <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
-      <!-- Glowing vintage yellow CRT tactical registration crosshair -->
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
     </svg>
@@ -218,32 +251,101 @@
       <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
       <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
       <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
-      <!-- Glowing vintage yellow CRT tactical registration crosshair -->
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
     </svg>
-    <svg x="22" y="770" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
-      
+    
+    <g class="t-1080">
+      <svg x="22" y="770" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+        
     <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
       <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
       <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
       <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
-      <!-- Glowing vintage yellow CRT tactical registration crosshair -->
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
-    </svg>
-    <svg x="940" y="770" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
-      
+      </svg>
+      <svg x="940" y="770" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+        
     <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
       <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
       <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
       <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
-      <!-- Glowing vintage yellow CRT tactical registration crosshair -->
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
-    </svg>
+      </svg>
+    </g>
+
+    <g class="t-2k">
+      <svg x="22" y="794" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+        
+    <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+      <svg x="940" y="794" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+        
+    <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+    </g>
+
+    <g class="t-4k125">
+      <svg x="22" y="808" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+        
+    <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+      <svg x="940" y="808" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+        
+    <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+    </g>
+
+    <g class="t-4k100">
+      <svg x="22" y="820" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+        
+    <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+      <svg x="940" y="820" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+        
+    <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
+      <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
+      <path d="M 9 26 L 9 10 L 10 9 L 26 9" fill="none" stroke="#e69e24" stroke-width="1.1" stroke-opacity="0.65"/>
+      <circle cx="9" cy="9" r="2.0" fill="#fff0a8" fill-opacity="0.96"/>
+      <rect x="17" y="2.8" width="4.5" height="2.0" fill="#ffba38" fill-opacity="0.82"/>
+      <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
+    </g>
+      </svg>
+    </g>
   </g>
 
   <!-- 4. Outer-gutter Glowing Vertical Binariac Cant -->
