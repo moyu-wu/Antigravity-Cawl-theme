@@ -45,9 +45,9 @@
     <mask id="boardMask">
       <rect class="t-1080" x="26" y="1" width="948" height="803" rx="8" fill="url(#readMaskY)"/>
       <rect class="t-2k" x="26" y="1" width="948" height="827" rx="8" fill="url(#readMaskY)"/>
-      <rect class="t-4k150" x="26" y="1" width="948" height="836" rx="8" fill="url(#readMaskY)"/>
-      <rect class="t-4k125" x="26" y="1" width="948" height="846" rx="8" fill="url(#readMaskY)"/>
-      <rect class="t-4k100" x="26" y="1" width="948" height="857" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-4k150" x="26" y="1" width="948" height="831" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-4k125" x="26" y="1" width="948" height="843" rx="8" fill="url(#readMaskY)"/>
+      <rect class="t-4k100" x="26" y="1" width="948" height="854" rx="8" fill="url(#readMaskY)"/>
     </mask>
 
     <!-- Luminous vintage yellow-gold CRT rolling vertical refresh wave -->
@@ -165,9 +165,9 @@
     <g class="tube-glow">
       <rect class="t-1080" x="29" y="3" width="942" height="798" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
       <rect class="t-2k" x="29" y="3" width="942" height="822" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
-      <rect class="t-4k150" x="29" y="3" width="942" height="831" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
-      <rect class="t-4k125" x="29" y="3" width="942" height="841" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
-      <rect class="t-4k100" x="29" y="3" width="942" height="852" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-4k150" x="29" y="3" width="942" height="826" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-4k125" x="29" y="3" width="942" height="838" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
+      <rect class="t-4k100" x="29" y="3" width="942" height="849" rx="7" fill="none" stroke="#ffbe33" stroke-width="7" stroke-opacity="0.38" filter="url(#crtTubeGlow)"/>
     </g>
     <rect x="34" y="2" width="932" height="20" fill="url(#glassGlint)"/>
 
@@ -216,25 +216,25 @@
     </g>
 
     <g class="t-4k150">
-      <rect x="27" y="1" width="946" height="835" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
-      <rect x="31" y="5" width="938" height="827" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
-      <svg x="540" y="822" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+      <rect x="27" y="1" width="946" height="830" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="822" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="817" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
         <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
       </svg>
     </g>
 
     <g class="t-4k125">
-      <rect x="27" y="1" width="946" height="845" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
-      <rect x="31" y="5" width="938" height="837" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
-      <svg x="540" y="832" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+      <rect x="27" y="1" width="946" height="842" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="834" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="829" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
         <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
       </svg>
     </g>
 
     <g class="t-4k100">
-      <rect x="27" y="1" width="946" height="856" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
-      <rect x="31" y="5" width="938" height="848" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
-      <svg x="540" y="843" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
+      <rect x="27" y="1" width="946" height="853" rx="7" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-opacity="0.58"/>
+      <rect x="31" y="5" width="938" height="845" rx="5" fill="none" stroke="#e69e24" stroke-width="0.75" stroke-opacity="0.30"/>
+      <svg x="540" y="840" width="412" height="14" viewBox="0 0 412 14" preserveAspectRatio="xMaxYMax meet">
         <text x="404" y="10.2" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="7.2" letter-spacing="1.6" fill="#ffe68c" fill-opacity="0.70">++ OMNISSIAH COGITATES // PHOSPHOR-IX ++</text>
       </svg>
     </g>
@@ -316,7 +316,7 @@
     </g>
 
     <g class="t-4k150">
-      <svg x="22" y="803" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+      <svg x="22" y="798" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
         
     <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
@@ -326,7 +326,7 @@
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
       </svg>
-      <svg x="940" y="803" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+      <svg x="940" y="798" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
         
     <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
@@ -339,7 +339,7 @@
     </g>
 
     <g class="t-4k125">
-      <svg x="22" y="813" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+      <svg x="22" y="810" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
         
     <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
@@ -349,7 +349,7 @@
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
       </svg>
-      <svg x="940" y="813" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+      <svg x="940" y="810" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
         
     <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
@@ -362,7 +362,7 @@
     </g>
 
     <g class="t-4k100">
-      <svg x="22" y="824" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
+      <svg x="22" y="821" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMinYMax meet">
         
     <g transform="translate(18,18) scale(1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
@@ -372,7 +372,7 @@
       <path d="M 14.5 17 L 19.5 17 M 17 14.5 L 17 19.5" stroke="#ffe285" stroke-width="1.0" stroke-opacity="0.78"/>
     </g>
       </svg>
-      <svg x="940" y="824" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
+      <svg x="940" y="821" width="38" height="38" viewBox="0 0 36 36" preserveAspectRatio="xMaxYMax meet">
         
     <g transform="translate(18,18) scale(-1,-1) translate(-18,-18)">
       <path d="M 4 32 L 4 8 L 8 4 L 32 4" fill="none" stroke="#ffd86b" stroke-width="1.9" stroke-opacity="0.90" stroke-linecap="square"/>
